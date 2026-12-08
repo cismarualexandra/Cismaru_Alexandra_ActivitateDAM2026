@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -50,10 +51,10 @@ public class LIstaActivity extends AppCompatActivity {
 
         ListView lvMasini = findViewById(R.id.lvMasini);
 
-        listMasini = getIntent().getParcelableArrayListExtra("lista");
-        if (listMasini == null) {
-            listMasini = new ArrayList<>();
-        }
+        // listMasini = getIntent().getParcelableArrayListExtra("lista");
+
+        //database
+        listMasini = new ArrayList<>(AMasinaDATABASE.getInstance(this).masinaDAO().getAll());
 
         //ArrayAdapter<AMasina> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lista);
 
@@ -66,6 +67,12 @@ public class LIstaActivity extends AppCompatActivity {
             idModificat = position;
             launcherModifica.launch(intentModifica);
         });
+
+        List<AMasina> noi = AMasinaDATABASE.getInstance(this).masinaDAO().getByNoua(true);
+        Toast.makeText(this, "Masini noi: " + noi.size(), Toast.LENGTH_SHORT).show();
+
+
+
     }
 
 }

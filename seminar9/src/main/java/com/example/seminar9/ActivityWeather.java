@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,7 +27,7 @@ import java.util.concurrent.Executors;
 
 public class ActivityWeather extends AppCompatActivity {
 
-    private static final String API_KEY = "287430";
+    private static final String API_KEY = "";
     Executor executor = Executors.newSingleThreadExecutor();
     Handler handler = new Handler(Looper.myLooper());
 
@@ -69,6 +70,7 @@ public class ActivityWeather extends AppCompatActivity {
                         handler.post(new Runnable() {
                             @Override
                             public void run() {
+                                Toast.makeText(ActivityWeather.this, "Cheia: " + cheieOras, Toast.LENGTH_LONG).show();
                                 tvRezultat.setText("cheia: " + cheieOras);
                             }
                         });

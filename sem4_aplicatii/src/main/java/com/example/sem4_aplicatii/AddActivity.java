@@ -43,7 +43,6 @@ public class AddActivity extends AppCompatActivity {
                 this, android.R.layout.simple_spinner_dropdown_item, culori);
         spCuloare.setAdapter(adapter);
 
-        // NOU: completam campurile daca am primit o masina
         AMasina primita = (AMasina) getIntent().getSerializableExtra("masina");
         if (primita != null) {
             etMarca.setText(primita.getMarca());
@@ -75,6 +74,10 @@ public class AddActivity extends AppCompatActivity {
             rezultat.putExtras(bundle);
             setResult(RESULT_OK, rezultat);
             finish();
+
+            if(primita == null){
+                AMasinaDATABASE.getInstance(this).masinaDAO().insert(masina);
+            }
         });
     }
 }
